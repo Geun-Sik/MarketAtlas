@@ -1,0 +1,36 @@
+{
+    admin off
+}
+
+market.example.com {
+    encode gzip
+    reverse_proxy public_proxy:8080
+}
+
+example.com {
+    encode gzip
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+
+    }
+    handle /trafficflow {
+        redir /trafficflow/ 308
+    }
+    handle_path /trafficflow/* {
+        reverse_proxy trafficflow-public:8080
+    }
+    @labPublic {
+        method GET HEAD
+        path / /index.html /style.css /app.js /gamepulse /gamepulse/ /gamepulse/index.html /gamepulse/engine.js /gamepulse/ui.js /population /population/ /population/index.html /population/atlas.css /population/atlas.js /population/gyeonggi-population.csv /population/gyeonggi.topojson /population/population.csv /population/sido.topojson /population/sigungu-population.csv /population/sigungu.topojson
+    }
+    handle @labPublic {
+        header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        root * /srv/lab
+        file_server
+    }
+    respond 404
+}
+
+

@@ -1,0 +1,29 @@
+# Opt-in public, read-only dashboard. No database or Airflow port is published.
+services:
+  api:
+    networks:
+      - default
+      - public_edge
+  public_proxy:
+    image: nginx:stable-alpine
+    user: "101:101"
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    ports:
+      - "${MARKET_PUBLIC_BIND_IP:-127.0.0.1}:18095:8080"
+    networks:
+      - public_edge
+    volumes:
+      - ./deployment/nginx-public.conf:/etc/nginx/nginx.conf:ro
+      - ./frontend:/var/www/marketatlas:ro
+    read_only: true
+    tmpfs:
+      - /tmp:uid=101,gid=101,mode=0700,size=128m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 192m
+    pids_limit: 64
+    depends_on:
+      - api
+networks:
+  public_edge:
+    driver: bridge

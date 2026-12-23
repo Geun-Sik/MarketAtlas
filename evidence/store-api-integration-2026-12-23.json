@@ -1,0 +1,20 @@
+{
+  "api": "https://apis.data.go.kr/B553077/api/open/sdsc2/storeListInDong",
+  "retrieved_kst": "2026-12-23T11:11:12+09:00",
+  "airflow_run": "api-integration-20261223",
+  "airflow_state": "success",
+  "districts": {"41192": 22929, "41194": 8447, "41196": 5715},
+  "pages": 38,
+  "received": 37091,
+  "unique_store_ids": 37091,
+  "replay_rows": 37091,
+  "replay_unique_ids": 37091,
+  "csv_snapshot": "2026-09-30",
+  "csv_national_rows": 2753778,
+  "api_storeListByDate_20260930_total": 2753768,
+  "api_national_difference_not_reconciled": 10,
+  "public_endpoint": "https://market.gsleelab.com/api/store-api",
+  "public_api_key_present": false,
+  "public_page_verified": true,
+  "coverage": "Bucheon pilot only; nationwide CSV unchanged"
+}

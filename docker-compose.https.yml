@@ -1,0 +1,23 @@
+# Optional HTTPS edge. Keep the existing read-only Nginx gateway behind Caddy.
+services:
+  tls_proxy:
+    image: caddy:2-alpine
+    ports:
+      - "${MARKET_PUBLIC_BIND_IP:-127.0.0.1}:18080:80/tcp"
+      - "${MARKET_PUBLIC_BIND_IP:-127.0.0.1}:18443:443/tcp"
+    networks: [public_edge]
+    volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../GSLeeLab/public:/srv/lab:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+    depends_on: [public_proxy]
+volumes:
+  caddy_data:
+  caddy_config:
+

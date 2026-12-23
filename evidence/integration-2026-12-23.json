@@ -1,0 +1,15 @@
+{
+  "snapshot": "2026-09-30",
+  "raw": 2753778,
+  "loaded": 2753778,
+  "missing": 0,
+  "duplicates": 0,
+  "geocoded": 2753778,
+  "districts": 256,
+  "provinces": 16,
+  "category_count": 10,
+  "grid_cells": 610,
+  "filtered_province": "경기도",
+  "filtered_count": 666254,
+  "status": "PASS"
+}

@@ -1,0 +1,50 @@
+name: marketatlas
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: market
+      POSTGRES_USER: market
+      POSTGRES_PASSWORD: demo_marketatlas_local_only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01-market.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U market -d market"]
+      interval: 5s
+      retries: 20
+  airflow:
+    image: apache/airflow:2.10.5-python3.11
+    command: standalone
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://market:demo_marketatlas_local_only@db/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__PARALLELISM: "4"
+      PYTHONPATH: /opt/market
+      MARKET_DSN: postgresql://market:demo_marketatlas_local_only@db/market
+      MARKET_DATA: /opt/market/data
+      STORE_API_KEY: ${STORE_API_KEY:-}
+      RESTAURANT_API_KEY: ${RESTAURANT_API_KEY:-}
+      RESTAURANT_ORG_CODES: ${RESTAURANT_ORG_CODES:-}
+    ports: ["127.0.0.1:8085:8080"]
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - ./app:/opt/market/app:ro
+      - ./data:/opt/market/data
+      - airflowlogs:/opt/airflow/logs
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    build: .
+    environment:
+      MARKET_DSN: postgresql://market:demo_marketatlas_local_only@db/market
+    ports: ["127.0.0.1:8095:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:
+  airflowlogs:

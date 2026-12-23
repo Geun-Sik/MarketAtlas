@@ -1,0 +1,19 @@
+{
+  "grid_validation": {
+    "partial_view_a": 4841,
+    "partial_view_b": 4841,
+    "full_cell": 4841,
+    "aligned_bounds": [126.75,37.5,126.765625,37.515625]
+  },
+  "cluster_validation": {
+    "parent_zoom": 10,
+    "child_zoom": 11,
+    "parent_clusters": 1,
+    "child_clusters": 4,
+    "parent_total": 65807,
+    "child_total": 65807
+  },
+  "national_grid_total": 2753778,
+  "unit_tests_passed": 4,
+  "public_browser": "district -> Gangnam cluster -> deeper cluster -> grid"
+}

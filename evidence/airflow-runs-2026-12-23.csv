@@ -1,0 +1,4 @@
+dag_id,run_id,state
+marketatlas_store_snapshot,scheduled__2026-12-21T20:00:00+00:00,success
+marketatlas_store_snapshot,replay-verification-20261223,success
+(2 rows)
