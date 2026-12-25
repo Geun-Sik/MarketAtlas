@@ -4,7 +4,7 @@
 
 market.example.com {
     encode gzip
-    reverse_proxy public_proxy:8080
+    reverse_proxy marketatlas-public:8080
 }
 
 example.com {

@@ -2,8 +2,9 @@
 services:
   api:
     networks:
-      - default
-      - public_edge
+      default: {}
+      public_edge:
+        aliases: [marketatlas-private-api]
   public_proxy:
     image: nginx:stable-alpine
     user: "101:101"
@@ -11,7 +12,8 @@ services:
     ports:
       - "${MARKET_PUBLIC_BIND_IP:-127.0.0.1}:18095:8080"
     networks:
-      - public_edge
+      public_edge:
+        aliases: [marketatlas-public]
     volumes:
       - ./deployment/nginx-public.conf:/etc/nginx/nginx.conf:ro
       - ./frontend:/var/www/marketatlas:ro
